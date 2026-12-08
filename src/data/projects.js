@@ -1,14 +1,3 @@
-// One object per project. Pages never hard-code project text: they loop over
-// this array. To add a project, copy an object, change the fields and import
-// a new image.
-//
-// Fields
-//   slug         used in the address, /projects/:slug
-//   featured     true = shown large on Home and at the top of Projects
-//   layout       how a featured project is arranged: "wide", "left" or "right"
-//   tech         tag names. Keep them identical to the names in skills.js
-//   repo         optional GitHub repository link. Leave "" until you add one.
-
 import glassGrind from "../assets/images/glass-grind.webp";
 import girlyshop from "../assets/images/girlyshop.webp";
 import gustogroove from "../assets/images/gustogroove.webp";
@@ -17,29 +6,32 @@ import waitlist from "../assets/images/waitlist.webp";
 import futoPortal from "../assets/images/futo-portal.webp";
 import quizApp from "../assets/images/quiz-app.webp";
 import orderCart from "../assets/images/order-cart.webp";
-
+import zoneset from "../assets/images/zoneset.webp";
 export const projects = [
-  {
-    slug: "glass-grind-cafe",
-    title: "The Glass Grind Café",
-    kind: "Café landing page",
+    {
+    slug: "zoneset",
+    title: "Zoneset",
+    kind: "Time zone planner and waitlist",
+    status: "In progress",
     summary:
-      "A premium single-page landing site for a coffee shop, with a luxury dark look and frosted glass panels.",
+      "A time zone planner for freelancers with clients abroad, with a waitlist page that signs people up in one step.",
     overview:
-      "The Glass Grind Café is a responsive single-page landing site with a luxury dark look and frosted glass panels. It was built to show how fast and smooth a website can feel without a heavy framework, using HTML5, vanilla JavaScript and a local Tailwind CSS v4 build.",
+      "Zoneset helps freelancers see how their working day lines up with their clients' days. Users search for any city and see its live time, a day strip with working hours, and the current weather, plus a working-time countdown to each deadline with warnings for holidays and clock changes. The planner is built with React and Tailwind CSS, and city search and weather use the Open-Meteo API. A separate waitlist page collects early sign-ups: the form sends the email to a small Cloudflare Worker, which checks the visit with Cloudflare Turnstile and adds the person to the email list. The planner is still being built.",
     purpose:
-      "To show that a polished, modern interface does not need a framework behind it.",
+      "To solve a real problem for freelancers who work across time zones: knowing the right time to reach a client, and how much working time is left before a deadline.",
     contribution:
-      "Built independently, from the layout and styling to the JavaScript.",
-    tech: ["HTML5", "Tailwind CSS", "JavaScript"],
-    live: "https://djujeep.github.io/glass-grind-cafe/",
-    repo: "https://github.com/djujeep/glass-grind-cafe.git",
-    image: glassGrind,
+      "Designed and built independently, including the interface, the time zone logic, the API connections and the waitlist. The Worker behind the waitlist is the one part that is not front-end code.",
+    tech: ["React", "Tailwind CSS", "JavaScript", "Cloudflare Workers"],
+    live: "https://zoneset-timezone-planner-for-freela.vercel.app/",
+    extra: { label: "Join the waitlist", href: "https://djujeep.github.io/Zoneset/" },
+    repo: "https://github.com/djujeep/Zoneset-Timezone-Planner-for-Freelancers.git",
+    image: zoneset,
     width: 1280,
-    height: 623,
+    height: 720,
     featured: true,
     layout: "wide",
   },
+  
   {
     slug: "girlyshop",
     title: "GirlyShop",
@@ -59,9 +51,32 @@ export const projects = [
     width: 1600,
     height: 908,
     featured: true,
-    layout: "left",
+    layout: "right",
   },
   {
+    slug: "crumbs-and-co",
+    title: "Crumbs and Co",
+    kind: "Restaurant website",
+    status: "In progress",
+    summary:
+      "A website for the restaurant brand Crumbs and Co, currently being built with React and Tailwind CSS.",
+    overview:
+      "A website I am currently building for the restaurant brand Crumbs and Co, using React and Tailwind CSS. The project is still in progress.",
+    purpose:
+      "To build a real brand website for a restaurant, from the layout to the finished pages.",
+    contribution: "Being built independently.",
+    tech: ["React", "Tailwind CSS"],
+    live: "", // add the link when the site is online
+    repo: "",
+    image: "", // add the screenshot when you have it
+    width: 1280,
+    height: 720,
+    featured: true,
+    layout: "right",
+  },
+
+
+    {
     slug: "gustogroove",
     title: "GustoGroove",
     kind: "News and media platform",
@@ -77,32 +92,30 @@ export const projects = [
     live: "https://djujeep.github.io/Gustogroove/",
     repo: "https://github.com/djujeep/Gustogroove.git",
     image: gustogroove,
-    width: 1252,
-    height: 644,
-    featured: true,
-    layout: "right",
+    width: 1338,
+    height: 599,
+    featured: false,
   },
- {
-  slug: "crumbs-and-co",
-  title: "Crumbs and Co",
-  kind: "Restaurant website",
-  status: "In progress",
-  summary:
-    "A website for the restaurant brand Crumbs and Co, currently being built with React and Tailwind CSS.",
-  overview:
-    "A website I am currently building for the restaurant brand Crumbs and Co, using React and Tailwind CSS. The project is still in progress.",
-  purpose:
-    "To build a real brand website for a restaurant, from the layout to the finished pages.",
-  contribution: "Being built independently.",
-  tech: ["React", "Tailwind CSS"],
-  live: "", // add the link when the site is online
-  repo: "",
-  image: "", // add the screenshot when you have it
-  width: 1280,
-  height: 720,
-  featured: true,
-  layout: "left",
-},
+  {
+    slug: "glass-grind-cafe",
+    title: "The Glass Grind Café",
+    kind: "Café landing page",
+    summary:
+      "A premium single-page landing site for a coffee shop, with a luxury dark look and frosted glass panels.",
+    overview:
+      "The Glass Grind Café is a responsive single-page landing site with a luxury dark look and frosted glass panels. It was built to show how fast and smooth a website can feel without a heavy framework, using HTML5, vanilla JavaScript and a local Tailwind CSS v4 build.",
+    purpose:
+      "To show that a polished, modern interface does not need a framework behind it.",
+    contribution:
+      "Built independently, from the layout and styling to the JavaScript.",
+    tech: ["HTML5", "Tailwind CSS", "JavaScript"],
+    live: "https://djujeep.github.io/glass-grind-cafe/",
+    repo: "https://github.com/djujeep/glass-grind-cafe.git",
+    image: glassGrind,
+   width: 654,
+    height: 608,
+    featured: false,
+  },
   {
     slug: "order-cart",
     title: "Order Cart",
