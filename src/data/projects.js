@@ -7,6 +7,7 @@ import futoPortal from "../assets/images/futo-portal.webp";
 import quizApp from "../assets/images/quiz-app.webp";
 import orderCart from "../assets/images/order-cart.webp";
 import zoneset from "../assets/images/zoneset.webp";
+import crumbs  from "../assets/images/crumbs & co.PNG";
 export const projects = [
     {
     slug: "zoneset",
@@ -32,7 +33,7 @@ export const projects = [
     layout: "wide",
   },
   {
-    slug: "crumbs-and-co",
+    slug: "crumbs",
     title: "Crumbs and Co",
     kind: "Restaurant website",
     status: "In progress",
@@ -46,7 +47,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS"],
     live: "", // add the link when the site is online
     repo: "",
-    image: "", // add the screenshot when you have it
+    image: crumbs,
     width: 1280,
     height: 720,
     featured: true,
